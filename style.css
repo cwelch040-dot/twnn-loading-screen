@@ -1,3 +1,4 @@
+
 * {
     box-sizing: border-box;
 }
@@ -12,6 +13,8 @@ body {
     color: #fff;
     background: #02030a url("background.png") center center / cover no-repeat;
 }
+
+/* Animated background */
 
 .bg {
     position: fixed;
@@ -53,21 +56,29 @@ body {
     box-shadow: inset 0 0 180px rgba(0, 0, 0, 0.95);
 }
 
+/* Main loading screen positioning */
+
 .content {
-    position: relative;
+    position: fixed;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     z-index: 5;
     width: 100%;
-    height: 100%;
+    height: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 34px;
+    gap: 24px;
     text-align: center;
 }
 
+/* Main server panel */
+
 .server-card {
-    min-width: min(760px, 88vw);
+    width: 760px;
+    max-width: 88vw;
     padding: 34px 46px 38px;
     border-radius: 22px;
     background: rgba(5, 7, 18, 0.56);
@@ -86,6 +97,8 @@ body {
     text-shadow: 0 0 12px rgba(0, 136, 255, 0.9);
     margin-bottom: 10px;
 }
+
+/* TWNN logo */
 
 h1 {
     margin: 0;
@@ -108,6 +121,8 @@ h2 {
     color: #8dbdff;
     text-shadow: 0 0 20px rgba(0, 119, 255, 0.75);
 }
+
+/* Glitch animation */
 
 .glitch {
     position: relative;
@@ -135,13 +150,19 @@ h2 {
     animation: glitchB 4.7s infinite;
 }
 
+/* Loading status */
+
 .status {
     min-height: 25px;
     font-size: 18px;
     letter-spacing: 4px;
     color: #ffffff;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
     text-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
 }
+
+/* Loading progress bar */
 
 .progress-wrap {
     width: 100%;
@@ -168,8 +189,43 @@ h2 {
     letter-spacing: 2px;
 }
 
+/* Server information boxes */
+
+.live-stats {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+}
+
+.stat-box {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(5, 10, 28, 0.72);
+    border: 1px solid rgba(120, 90, 255, 0.45);
+    box-shadow: 0 0 16px rgba(80, 80, 255, 0.2);
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+.stat-box span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    color: #9fb7ff;
+    margin-bottom: 4px;
+}
+
+.stat-box strong {
+    color: #ffffff;
+    font-size: 15px;
+}
+
+/* Server tips */
+
 .tips {
-    width: min(760px, 88vw);
+    width: 760px;
+    max-width: 88vw;
     padding: 17px 24px;
     border-radius: 16px;
     background: rgba(0, 0, 0, 0.42);
@@ -189,6 +245,8 @@ h2 {
     color: #eaf2ff;
 }
 
+/* Discord and footer information */
+
 footer {
     position: fixed;
     z-index: 6;
@@ -202,7 +260,9 @@ footer {
     letter-spacing: 2px;
     color: rgba(235, 245, 255, 0.88);
     text-shadow: 0 0 10px rgba(0, 119, 255, 0.65);
-}}
+}
+
+/* Animated particles */
 
 .particle {
     position: fixed;
@@ -214,6 +274,8 @@ footer {
     transform: rotate(45deg);
     animation: floatParticle linear infinite;
 }
+
+/* Background animation */
 
 @keyframes slowZoom {
     from { transform: scale(1); }
@@ -229,18 +291,44 @@ footer {
 }
 
 @keyframes glitchA {
-    0%, 88%, 100% { opacity: 0; clip-path: inset(0 0 0 0); }
-    89% { opacity: 0.75; clip-path: inset(0 0 64% 0); }
+    0%, 88%, 100% {
+        opacity: 0;
+        clip-path: inset(0 0 0 0);
+    }
+
+    89% {
+        opacity: 0.75;
+        clip-path: inset(0 0 64% 0);
+    }
+
     90% { opacity: 0; }
-    94% { opacity: 0.65; clip-path: inset(58% 0 19% 0); }
+
+    94% {
+        opacity: 0.65;
+        clip-path: inset(58% 0 19% 0);
+    }
+
     95% { opacity: 0; }
 }
 
 @keyframes glitchB {
-    0%, 86%, 100% { opacity: 0; clip-path: inset(0 0 0 0); }
-    87% { opacity: 0.7; clip-path: inset(68% 0 8% 0); }
+    0%, 86%, 100% {
+        opacity: 0;
+        clip-path: inset(0 0 0 0);
+    }
+
+    87% {
+        opacity: 0.7;
+        clip-path: inset(68% 0 8% 0);
+    }
+
     88% { opacity: 0; }
-    96% { opacity: 0.6; clip-path: inset(15% 0 62% 0); }
+
+    96% {
+        opacity: 0.6;
+        clip-path: inset(15% 0 62% 0);
+    }
+
     97% { opacity: 0; }
 }
 
@@ -249,54 +337,128 @@ footer {
         transform: translateY(110vh) rotate(45deg);
         opacity: 0;
     }
+
     12% { opacity: 1; }
     88% { opacity: 1; }
+
     to {
         transform: translateY(-12vh) rotate(405deg);
         opacity: 0;
     }
 }
 
+/* Smaller screen resolutions */
+
 @media (max-width: 720px) {
+    .content {
+        gap: 16px;
+    }
+
     .server-card {
         padding: 26px 24px 30px;
     }
 
+    h1 {
+        font-size: 64px;
+        letter-spacing: 4px;
+    }
+
     h2 {
+        font-size: 18px;
         letter-spacing: 5px;
     }
 
-    footer {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
+    .status {
         font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    footer {
+        left: 15px;
+        bottom: 15px;
+        font-size: 11px;
+        letter-spacing: 1px;
     }
 }
-.live-stats {
-    margin-top: 22px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
+
+/* Shorter screen resolutions */
+
+@media (max-height: 800px) {
+    .content {
+        top: 46%;
+        gap: 16px;
+    }
+
+    .server-card {
+        padding: 24px 32px;
+    }
+
+    h1 {
+        font-size: 100px;
+    }
+
+    h2 {
+        font-size: 24px;
+        margin: 10px 0 20px;
+        letter-spacing: 7px;
+    }
+
+    .live-stats {
+        margin-top: 16px;
+        gap: 8px;
+    }
+
+    .stat-box {
+        padding: 9px 12px;
+    }
+
+    .tips {
+        padding: 12px 18px;
+    }
+
+    #tipText {
+        font-size: 15px;
+    }
 }
 
-.stat-box {
-    padding: 12px 14px;
-    border-radius: 14px;
-    background: rgba(5, 10, 28, 0.72);
-    border: 1px solid rgba(120, 90, 255, 0.45);
-    box-shadow: 0 0 16px rgba(80, 80, 255, 0.2);
-}
+@media (max-height: 600px) {
+    .content {
+        top: 47%;
+        gap: 10px;
+    }
 
-.stat-box span {
-    display: block;
-    font-size: 10px;
-    letter-spacing: 1.4px;
-    color: #9fb7ff;
-    margin-bottom: 4px;
-}
+    .server-card {
+        padding: 14px 24px;
+    }
 
-.stat-box strong {
-    color: #ffffff;
-    font-size: 15px;
+    h1 {
+        font-size: 65px;
+    }
+
+    h2 {
+        font-size: 18px;
+        margin: 8px 0 14px;
+    }
+
+    .tag,
+    .status {
+        font-size: 11px;
+    }
+
+    .live-stats {
+        margin-top: 10px;
+    }
+
+    .stat-box {
+        padding: 6px 10px;
+    }
+
+    .tips {
+        padding: 8px 14px;
+    }
+
+    footer {
+        font-size: 10px;
+        bottom: 10px;
+    }
 }
